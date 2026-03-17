@@ -1,0 +1,553 @@
+/*Supply Content*/
+
+/* =====================================================
+   MAIN LAYOUT (SIDEBAR + CONTENT)
+
+
+.main-layout {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+
+
+
+
+/* =====================================================
+   CONTENT AREA (RIGHT SIDE)
+===================================================== */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #395739;
+  height: auto;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  position: relative;
+  scroll-behavior: smooth;
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  /* enables scrolling */
+}
+
+
+/* =====================================================
+   MAIN CONTENT GRID
+===================================================== */
+
+
+/* Cards */
+
+
+body {
+  display: flex;
+  min-height: 100vh;
+}
+
+
+
+.supply-table {
+  width: 95%;
+  border-collapse: collapse;
+  margin-left: 30px;
+  background-color: #fff;
+  align-items: center;
+  text-align: center;
+}
+
+.supply-table th,
+.supply-table td {
+  padding: 5px;
+  text-align: left;
+  font-size: 14px;
+  margin-left: 20px;
+  align-items: center;
+  text-align: center;
+
+}
+
+
+.supply-table th {
+  background-color: #f0f0f0;
+}
+
+@media (max-width: 992px) {
+  main {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.request-btn {
+  width: 90px;
+  height: 30px;
+  margin: 10px 5px 10px 5px;
+  background-color: rgb(28, 27, 26);
+  color: white;
+  border-radius: 10px;
+}
+
+.cart-btn {
+  width: 90px;
+  height: 30px;
+  background-color: rgb(226, 17, 17);
+  color: #fff;
+  border-radius: 10px;
+}
+
+.cart-btn:hover {
+  background-color: rgb(153, 10, 10);
+  transform: translateY(2px);
+  transform: scale(1.1);
+  transition: 0.5s ease-in-out,
+}
+
+.request-btn:hover {
+  background-color: rgb(46, 44, 44);
+  transform: translateY(2px);
+  transform: scale(1.1);
+  transition: 0.5s ease-in-out,
+}
+
+.menu-item-activity {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: row;
+  /* stack vertically */
+  gap: 10px;
+  position: fixed;
+  z-index: 3000;
+}
+
+/* Button styling */
+.menu-item-activity button {
+  background-color: #1c6928;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.menu-item-activity button:hover {
+  background-color: #00a34f;
+  transform: translateY(-3px);
+}
+
+/* Optional: Different colors per button */
+.menu-item-activity .add-item {
+  background-color: #1c6928;
+}
+
+.menu-item-activity .cart {
+  background-color: #2e8b57;
+}
+
+.menu-item-activity .request {
+  background-color: #3cb371;
+}
+
+.menu-item-activity {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: row;
+  /* stack vertically */
+  gap: 10px;
+  z-index: 2000;
+
+}
+
+/* Button styling */
+.menu-item-activity button {
+  background-color: #1c6928;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.menu-item-activity button:hover {
+  background-color: #00a34f;
+  transform: translateY(-3px);
+}
+
+/* Optional: Different colors per button */
+.menu-item-activity .add-item {
+  background-color: #1c6928;
+}
+
+.menu-item-activity .cart {
+  background-color: #2e8b57;
+}
+
+.menu-item-activity .request {
+  background-color: #3cb371;
+}
+
+/* Overlay */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+  z-index: 4000;
+}
+
+.popup-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Popup Box */
+.popup-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  width: 720px;
+  /* wider */
+  max-width: 95vw;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: 0.3s ease;
+  z-index: 5000;
+}
+
+.popup-modal.active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Header */
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  background: #1c6928;
+  color: white;
+  border-radius: 12px 12px 0 0;
+}
+
+.close-btn {
+  cursor: pointer;
+  font-size: 22px;
+}
+
+/* Body */
+.popup-body {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  /* image | form */
+  gap: 20px;
+}
+
+
+.popup-body input,
+.popup-body select {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.popup-submit {
+  margin-top: 10px;
+  background: #1c6928;
+  color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.popup-submit:hover {
+  background: #00a34f;
+}
+
+.image-upload-box {
+  border: 2px dashed #ccc;
+  border-radius: 12px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f9f9f9;
+  cursor: pointer;
+  position: relative;
+}
+
+.image-upload-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.image-upload-box span {
+  color: #777;
+  font-size: 14px;
+}
+
+.image-upload-box input {
+  display: none;
+}
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-fields input,
+.form-fields select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* Alert messages */
+.alert {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  padding: 15px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  z-index: 10000;
+  animation: slideIn 0.3s ease, slideOut 0.3s ease 4.7s forwards;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-width: 400px;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  to {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+}
+
+
+
+/* Item thumbnail */
+.item-thumbnail {
+  width: 10px;
+  height: 10px;
+  object-fit: cover;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  border: 2px solid #ddd;
+}
+
+.item-thumbnail:hover {
+  transform: scale(1.1);
+  border-color: #1c6928;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.no-image {
+  display: inline-block;
+  padding: 8px 12px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  color: #999;
+  font-size: 12px;
+}
+
+/* Better table styling */
+.supply-table {
+  width: 95%;
+  border-collapse: collapse;
+  margin-left: 30px;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.supply-table th {
+  background-color: #1c6928;
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.supply-table th,
+.supply-table td {
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 14px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.supply-table tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+.supply-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Item thumbnail in table */
+.item-thumbnail {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 2px solid #e0e0e0;
+}
+
+.item-thumbnail:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-color: #1c6928;
+}
+
+.no-image {
+  display: inline-block;
+  padding: 10px 15px;
+  background: #f0f0f0;
+  border-radius: 6px;
+  color: #999;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* Item thumbnail in table */
+.item-thumbnail {
+  width: 100px;
+  /* Changed from 80px */
+  height: 100px;
+  /* Changed from 80px */
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 2px solid #e0e0e0;
+}
+
+.item-thumbnail:hover {
+  transform: scale(1.2);
+  /* Slightly bigger zoom */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-color: #1c6928;
+}
+
+/* Supply header */
+.supply-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: white;
+  border-radius: 8px;
+  width: 25%;
+  margin-left: 30px;
+  margin-top: 20px;
+}
+
+.supply-header label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  white-space: nowrap;
+  pointer-events: none;
+  /* This is fine - label shouldn't be clickable */
+}
+
+.supply-header .icon {
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  /* Icon shouldn't block clicks */
+}
+
+.supply-header select {
+  flex: 1;
+  /* ✅ This makes select fill available space */
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 12px;
+  cursor: pointer;
+  /* ✅ Show pointer cursor */
+  pointer-events: auto;
+  /* ✅ Make sure it's clickable */
+  min-width: 150px;
+  /* ✅ Ensure minimum clickable area */
+  background-color: white;
+}
+
+.supply-header select:hover {
+  border-color: #1c6928;
+  background-color: #f9fff9;
+}
+
+.supply-header select:focus {
+  outline: none;
+  border-color: #1c6928;
+  box-shadow: 0 0 0 3px rgba(28, 105, 40, 0.1);
+}

@@ -1,0 +1,116 @@
+/* =====================================================
+   MAIN LAYOUT (SIDEBAR + CONTENT)
+===================================================== */
+
+
+.layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  /* enables scrolling */
+}
+
+.main-layout {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+
+
+
+
+/* =====================================================
+   CONTENT AREA (RIGHT SIDE)
+===================================================== */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #395739;
+  height: auto;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  position: relative;
+  scroll-behavior: smooth;
+}
+
+
+/* =====================================================
+   MAIN CONTENT GRID
+===================================================== */
+
+
+/* Cards */
+
+
+body {
+  display: flex;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+
+.department {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-bottom: 4px solid #057267;
+  /* Green bottom border to match Admin theme */
+  min-height: 180px;
+}
+
+.department:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  background-color: #f0fff4;
+  /* Very light green hint on hover */
+}
+
+/* Logo Styling */
+.department img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 15px;
+  border-radius: 50%;
+  background: #eee;
+  padding: 5px;
+}
+
+/* Text Styling */
+.department p,
+.department {
+  font-weight: bold;
+  color: #333;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+/* Responsive: 2 columns on tablets, 1 on mobile */
+@media (max-width: 992px) {
+  main {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}

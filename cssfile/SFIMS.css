@@ -1,0 +1,402 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Zen Dots", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+
+}
+
+
+
+.nav {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+    display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 3rem;
+    background-color: #395739;
+    color: #fff;
+transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-active {
+background-color: #fff;
+color: #000;
+}
+
+/* When nav is active, make links black */
+.nav-active .navbar_links {
+  color: #000;
+}
+
+/* Also change logo color */
+.nav-active .logo .sfims{
+  color: #000;
+}
+
+.navbar_container {
+  display: flex;
+  height: 80px;
+  z-index: 1;
+  width: 100%;
+  max-width: 1300px;
+  padding: 0 50px;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 15px;
+}
+
+.sfims{
+  color: #fff;
+    display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 1.4rem;
+  font-weight: bolder;
+}
+
+
+* LOGO */
+.logo a {
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+    margin-left: 100;
+}
+
+/* MENU */
+.navbar_menu {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+/* LINKS */
+.navbar_links {
+    text-decoration: none;
+    color: white; 
+}
+
+.navbar_links:hover {
+    transition: all 0.3s ease;
+  transform: scale(1.2);
+}
+
+
+@media screen and (max-width: 960px) {
+  .navbar_container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 80px;
+    z-index: 1;
+    width: 100%;
+    max-width: 1300px;
+    padding: 0;
+  }
+
+  .navbar_menu {
+    display: grid;
+    grid-template-columns: auto;
+    margin: 0;
+    width: 100%;
+    position: absolute;
+    top: -1000px;
+    opacity: 0;
+    transition: all 0.5s ease;
+    height: 50vh;
+    z-index: -1;
+    background-image: url(images/54561.png);
+  }
+
+  .navbar_menu.active {
+    background: #161616;
+    top: 100%;
+    opacity: 1;
+    transition: all 0.3s ease;
+    z-index: 99;
+    height: 50vh;
+    font-size: 1.6rem;
+  }
+
+  #navbar_logo {
+    padding-left: 27px;
+  }
+
+  .navbar_toggle .bar {
+    width: 27px;
+    height: 3px;
+    margin: 5px auto;
+    transition: all 0.3s ease-in-out;
+    background: #000;
+  }
+
+  .navbar_item {
+    width: 100%;
+  }
+
+  .navbar_links {
+    text-align: center;
+    padding: 2rem;
+    width: 100%;
+    display: table;
+  }
+
+  #mobile-menu {
+    position: absolute;
+    top: 20%;
+    right: 5%;
+    transform: translate(5%, 20%);
+  }
+
+  .navbar_toggle .bar {
+    display: block;
+    cursor: pointer;
+  }
+
+  #mobile-menu.is-active .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  #mobile-menu.is-active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  #mobile-menu.is-active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
+
+/* Main Content */
+
+.main {
+background-color: #395739;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+
+
+.main_container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  justify-self: center;
+  margin: 0 auto;
+  height: 100vh;
+
+  z-index: 1;
+  width: 100%;
+  max-width: 1300px;
+  padding: 0 50px;
+}
+
+.main_content section {
+  font-size: 2rem;
+  color: #fff;
+  background-size: 100%;
+  font-weight: bold;
+  margin: 20px auto;
+}
+
+.main_content h3 {
+  font-size: rem;
+  color: #B5C0AD;
+  background-size: 100%;
+  font-weight: bold;
+  margin: 20px auto;
+}
+
+.main_content{
+  overflow: hidden;
+}
+
+h1 {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+.main_btn {
+  font-size: 1rem;
+ background-color: #1C2B1C;
+  padding: 13px 33px;
+  border: none;
+  border-radius: 5px;
+  margin-top: 2rem;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.5s ease;
+  outline: none;
+  font-weight: 600;
+  color: #f0f4f1;
+}
+
+
+.main_btn a {
+  position: relative;
+  z-index: 2;
+  color: #f0f4f1;
+  text-decoration: none;
+   background-color: #1C2B1C;
+}
+
+.main_btn::after {
+  position: absolute;
+  content: '';
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: #434443;
+  transition: all 0.5s;
+}
+
+.main_btn:hover {
+  color: #050505;
+}
+
+.main_btn:hover:after {
+  width: 100%;
+}
+
+.main_img_container {
+  text-align: center;
+  justify-content: center;
+}
+
+#id_main {
+  height: 60%;
+  width: 60%;
+}
+
+/* for CP */
+
+@media screen and (max-width: 760px) {
+  .main_container {
+    display: grid;
+    grid-template-columns: auto;
+    align-items: center;
+    justify-self: center;
+    width: 100%;
+    margin: 0 auto;
+    height: 90vh;
+
+  }
+
+  .main_content {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .main_content h1 {
+    font-size: 2.4rem;
+    margin-top: 1.8rem;
+  }
+
+  .main_content h2 {
+    font-size: 2.3rem;
+  }
+
+  .main_content p {
+    margin-top: 1rem;
+    font-size: 1.4rem;
+  }
+
+  #id_main {
+    height: 50%;
+    width: 50%;
+    margin-bottom: 1rem;
+  }
+}
+
+@media screen and (max-width: 300px) {
+  .main_content h1 {
+    font-size: 1rem;
+    margin-top: 1rem;
+  }
+
+  .main_content h2 {
+    font-size: 1rem;
+  }
+
+  .main_content p {
+    margin-top: 1rem;
+    font-size: 1.3rem;
+  }
+
+  .main_btn {
+    padding: 12px 36px;
+    margin: 2.4rem 0;
+  }
+
+  #id_main {
+    height: 30%;
+    width: 30%;
+  }
+
+
+}
+
+.sec-hero{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  justify-self: center;
+  margin: 0 auto;
+  height: 100vh;
+   background-color: #395739;
+  z-index: 1;
+  width: 100%;
+  padding: 0 50px;
+}
+
+.box1, .box2, .box3{
+  display: block;
+}
+
+.box1 img{
+  height: 140px;
+  width: 140px;
+}
+
+.box2 img{
+  height: 140px;
+  width: 140px;
+}
+
+.box3 img{
+  height: 140px;
+  width: 140px;
+}
+
+.pink {
+  background-color: pink;
+}
+
+.animate{
+  align-items: end;
+  margin-left: 300px;
+}
+
+
+.box{
+  height: 320px;
+  width: 320px;
+}

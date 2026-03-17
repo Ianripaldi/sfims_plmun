@@ -1,0 +1,117 @@
+/* =====================================================
+   MAIN LAYOUT (SIDEBAR + CONTENT)
+
+
+.main-layout {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+
+
+
+
+/* =====================================================
+   CONTENT AREA (RIGHT SIDE)
+===================================================== */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #365E32;
+  height: auto;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  position: relative;
+  scroll-behavior: smooth;
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  /* enables scrolling */
+}
+
+.stock-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.stock-table th,
+.stock-table td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.status.good {
+  color: green;
+  font-weight: bold;
+}
+
+.status.low {
+  color: orange;
+  font-weight: bold;
+}
+
+.status.critical {
+  color: red;
+  font-weight: bold;
+}
+
+.stock-table tbody tr:hover {
+  background-color: #f0f0f0;
+}
+
+.dashboard {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.charts {
+  grid-column: span 2;
+  display: flex;
+  gap: 20px;
+}
+
+.low-stock,
+.reports {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.low-stock h3,
+.reports h3 {
+  margin-bottom: 10px;
+}
+
+.low-stock div,
+.reports ul {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #395739;
+  height: auto;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  position: relative;
+  scroll-behavior: smooth;
+}

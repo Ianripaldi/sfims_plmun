@@ -1,0 +1,364 @@
+/* =====================================================
+   MAIN LAYOUT (SIDEBAR + CONTENT)
+
+
+.main-layout {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+
+
+
+
+/* =====================================================
+   CONTENT AREA (RIGHT SIDE)
+===================================================== */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #395739;
+  height: auto;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  position: relative;
+  scroll-behavior: smooth;
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  /* enables scrolling */
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: start;
+  /* Changed from center to start */
+  justify-content: space-evenly;
+  margin-left: 20px;
+  margin-top: 10px;
+  gap: 10px;
+  padding-bottom: 100px;
+  /* Add space at bottom for floating cart button */
+}
+
+/* Card Container */
+.summary-card {
+  width: 80vw;
+  margin-left: 20px;
+}
+
+/* Header */
+.summary-header {
+  height: 40px;
+  padding: 15px;
+}
+
+.summary-header h4 {
+  margin: 0;
+  font-weight: 500;
+
+}
+
+.t-body {
+  background: #fff;
+}
+
+
+
+/* Table */
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+th {
+  background-color: #80a97f;
+  border: 1px solid #ffffff;
+  padding: 5px;
+  font-weight: 500;
+}
+
+
+.summary-table thead {
+  color: rgb(0, 0, 0);
+}
+
+
+
+.summary-table tbody tr {
+  border-bottom: 1px solid #f1f1f1;
+  transition: 0.2s ease;
+}
+
+
+/* Department column */
+.dept-name {
+  font-weight: 600;
+  color: #010101;
+}
+
+.table-responsive {
+  border-collapse: collapse;
+  width: 99%;
+  background-color: #fff;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  flex: 1;
+  overflow-y: auto;
+  max-height: calc(100vh - 180px);
+
+}
+
+/* Badges */
+.badge {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.supplies {}
+
+.facilities {}
+
+.reports {}
+
+/* Total Column */
+.total {}
+
+
+.browse-btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 25px;
+  background: #395739;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: all 0.2s ease;
+}
+
+.browse-btn:hover {
+  background: #2d472d;
+  transform: translateY(-2px);
+}
+
+.request-btn {
+  background-color: #2d472d;
+}
+
+.badge {
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 0.80rem;
+  font-weight: 500;
+}
+
+.badge-supply {
+  background: rgba(52, 152, 219, 0.2);
+  color: #2980b9;
+}
+
+.badge-facility {
+  background: rgba(155, 89, 182, 0.2);
+  color: #8e44ad;
+}
+
+.approve-btn {
+  background: #2ecc71;
+  color: white;
+  border: none;
+  padding: 4px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.approve-btn:hover {
+  background: #239552;
+  transform: translateY(-2px);
+}
+
+.deny-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 4px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.deny-btn:hover {
+  background: #a53326;
+  transform: translateY(-2px);
+}
+
+.approve-all-btn {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: white;
+  border: none;
+  padding: 7px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.t-body td {
+  padding: 3px;
+  vertical-align: middle;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.approve-all-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+}
+
+
+.request-footer-actions {
+  position: fixed;
+  bottom: 20px;
+  /* 👈 this is what you were missing */
+  left: 58%;
+  transform: translateX(-50%);
+  padding: 10px 10px;
+  background: #d1e2d0;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: calc(100% - 60px);
+  /* responsive */
+  max-width: 1200px;
+  z-index: 1000;
+}
+
+/* Approved Status Badge */
+.badge-approved {
+  background: rgba(46, 204, 113, 0.2);
+  color: #27ae60;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Deliver Button */
+.deliver-btn {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.deliver-btn:hover {
+  background: #2980b9;
+  transform: translateY(-2px);
+}
+
+/* Cancel Button */
+.cancel-btn {
+  background: #95a5a6;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cancel-btn:hover {
+  background: #7f8c8d;
+  transform: translateY(-2px);
+}
+
+/* Deliver All Button */
+.deliver-all-btn {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  color: white;
+  border: none;
+  padding: 7px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deliver-all-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.co-menu {
+  display: flex;
+  width: 100%;
+  margin-top: 5px;
+  margin-left: 20px;
+}
+
+/* Base style for all menu items */
+.co-menu a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  background: #f9f9f9;
+  text-decoration: none;
+  color: #0e0e0e;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 90px;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* Hover effect */
+.co-menu a:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Active state - when clicked/current page */
+.co-menu a.active {
+  background-color: #80a97f;
+  color: #030303;
+  font-weight: 500;
+}
+
+/* Active hover - darker on hover when already active */
+.co-menu a.active:hover {
+  background-color: #80a97f;
+  transform: translateY(-1px);
+}

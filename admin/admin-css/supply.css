@@ -1,0 +1,324 @@
+/*Supply Content*/
+
+/* =====================================================
+   MAIN LAYOUT (SIDEBAR + CONTENT)
+
+
+.main-layout {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+
+
+
+
+/* =====================================================
+   CONTENT AREA (RIGHT SIDE)
+===================================================== */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #365E32;
+  height: auto;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  position: relative;
+  scroll-behavior: smooth;
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  /* enables scrolling */
+}
+
+
+/* =====================================================
+   MAIN CONTENT GRID
+===================================================== */
+
+
+/* Cards */
+
+
+body {
+  display: flex;
+  min-height: 100vh;
+}
+
+
+
+.supply-table {
+  width: 95%;
+  border-collapse: collapse;
+  margin-left: 30px;
+  background-color: #fff;
+  align-items: center;
+  text-align: center;
+}
+
+.supply-table th,
+.supply-table td {
+  padding: 5px;
+  text-align: left;
+  font-size: 14px;
+  margin-left: 20px;
+  align-items: center;
+  text-align: center;
+
+}
+
+
+.supply-table th {
+  background-color: #f0f0f0;
+}
+
+.request-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  margin-right: 5px;
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.cart-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 10px;
+}
+
+
+.menu-item-activity {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: row;
+  /* stack vertically */
+  gap: 10px;
+  border: solid 1px wheat;
+  position: fixed;
+  z-index: 3000;
+}
+
+/* Button styling */
+.menu-item-activity button {
+  background-color: #1c6928;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.menu-item-activity button:hover {
+  background-color: #00a34f;
+  transform: translateY(-3px);
+}
+
+/* Optional: Different colors per button */
+.menu-item-activity .add-item {
+  background-color: #1c6928;
+}
+
+.menu-item-activity .cart {
+  background-color: #2e8b57;
+}
+
+.menu-item-activity .request {
+  background-color: #3cb371;
+}
+
+.menu-item-activity {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: row;
+  /* stack vertically */
+  gap: 10px;
+  z-index: 2000;
+  border: solid 1px wheat;
+}
+
+/* Button styling */
+.menu-item-activity button {
+  background-color: #1c6928;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.menu-item-activity button:hover {
+  background-color: #00a34f;
+  transform: translateY(-3px);
+}
+
+/* Optional: Different colors per button */
+.menu-item-activity .add-item {
+  background-color: #1c6928;
+}
+
+.menu-item-activity .cart {
+  background-color: #2e8b57;
+}
+
+.menu-item-activity .request {
+  background-color: #3cb371;
+}
+
+/* Overlay */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+  z-index: 4000;
+  right: -100%;
+}
+
+.popup-overlay.active {
+  opacity: 1;
+  right: 0;
+  pointer-events: all;
+}
+
+/* Popup Box */
+.popup-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  right: -100%;
+  transform: translate(-50%, -50%) scale(0.95);
+  width: 720px;
+  /* wider */
+  max-width: 95vw;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: 0.3s ease;
+  z-index: 5000;
+}
+
+.popup-modal.active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  right: 0;
+}
+
+/* Header */
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  background: #1c6928;
+  color: white;
+  border-radius: 12px 12px 0 0;
+}
+
+.close-btn {
+  cursor: pointer;
+  font-size: 22px;
+}
+
+/* Body */
+.popup-body {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  /* image | form */
+  gap: 20px;
+  right: -100%;
+}
+
+.popup-body:active {
+  right: 0;
+}
+
+.popup-body input,
+.popup-body select {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.popup-submit {
+  margin-top: 10px;
+  background: #1c6928;
+  color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.popup-submit:hover {
+  background: #00a34f;
+}
+
+.image-upload-box {
+  border: 2px dashed #ccc;
+  border-radius: 12px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f9f9f9;
+  cursor: pointer;
+  position: relative;
+}
+
+.image-upload-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.image-upload-box span {
+  color: #777;
+  font-size: 14px;
+}
+
+.image-upload-box input {
+  display: none;
+}
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-fields input,
+.form-fields select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}

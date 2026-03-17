@@ -1,0 +1,205 @@
+/* =====================================================
+   SIDEBAR (LEFT)
+===================================================== */
+.sidebar {
+  width: 260px;
+  background: url(/SFIMS/images/tumblr_static_7vklbszrqr8c8kgscckgo8w8g_2048_v2.jpg);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  gap: 12px;
+  flex-shrink: 0;
+  height: 100%;
+}
+
+
+.profile {
+  align-self: center;
+  height: 110px;
+  background: #184a22;
+  border-radius: 10px;
+  width: 90%;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.prof-pic img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 3px;
+  margin-top: 3px;
+}
+
+.profile p {
+  color: #050000;
+  font-weight: 500;
+  margin: 1px 0;
+  font-size: 0.90rem;
+}
+
+/* Menu */
+.menu {
+  flex: 1;
+  overflow: auto;
+  padding-top: 8px;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li {
+  position: relative;
+}
+
+/* main menu links */
+.menu>ul>li>a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: #fefefe;
+  cursor: pointer;
+  user-select: none;
+}
+
+.menu>ul>li>a:hover {
+  background: #184a22;
+  border-radius: 15px;
+  color: #ffffff;
+}
+
+.menu img.icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* submenu */
+.sub-menu {
+  display: none;
+  flex-direction: column;
+  background: #184a22;
+  color: #ffffff;
+  gap: 10px;
+  width: 90%;
+  border: 1px solid rgb(1, 0, 0);
+
+}
+
+.has-submenu {
+  border: 1px solid black;
+  margin: 10px 5px 10px 5px;
+  border-radius: 15px;
+  position: auto;
+  background-color: #184a22;
+  color: #fff;
+}
+
+.sub-menu li a {
+  display: block;
+  padding: 10px 40px;
+  text-decoration: none;
+  color: #fbfbfb;
+  font-size: 0.95rem;
+}
+
+.sub-menu li a:hover {
+  background: #184a22;
+  color: #fdfbfb;
+  border: 1px solid black;
+}
+
+/* show submenu when its parent li has .open */
+.menu li.open>.sub-menu {
+  display: flex;
+}
+
+/* small caret for items with submenu */
+.has-submenu .caret {
+  margin-left: auto;
+  font-size: 0.9rem;
+  transform: rotate(0deg);
+  transition: transform .2s ease;
+  opacity: 0.9;
+}
+
+.menu li.open>a .caret {
+  transform: rotate(90deg);
+}
+
+/* Buttons */
+.menu-buttons {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-buttons a {
+  background: #184a22;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.menu-buttons a:hover {
+  background: #184a22;
+}
+
+
+
+
+
+/* =====================================================
+   CONTENT AREA (RIGHT SIDE)
+===================================================== */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #a2f1a2;
+}
+
+
+/* =====================================================
+   MAIN CONTENT GRID
+===================================================== */
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+/* Cards */
+section {
+  height: 300px;
+  width: 300px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+/* Department images */
+section img {
+  width: 200px;
+  height: 150px;
+}
+
+section p {
+  font-size: 1.5rem;
+  font-weight: bold;
+}

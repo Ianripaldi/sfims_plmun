@@ -1,0 +1,175 @@
+/* Main Content */
+
+
+.main {
+  background-image: url(/SFIMS/images/download.png);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  /* KEY */
+  background-attachment: fixed;
+  position: absolute;
+  height: 100%;
+  max-height: 900px;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 200px;
+  top: 0;
+  height: 1000px;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* Login Box */
+.login_box {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 430px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  height: 550px;
+  margin-top: -100px;
+}
+
+.login_logo {
+  width: 50px;
+  margin-bottom: 10px;
+  margin-top: -20px;
+}
+
+.login_header {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 15px;
+  margin-top: -10px;
+}
+
+.login_username,
+.login_email,
+.login_password {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  text-align: center;
+  height: 38px;
+}
+
+label {
+  font-size: 12px;
+  color: #090909;
+  display: block;
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+.role {
+  margin-top: 15px;
+  text-align: left;
+
+}
+
+.input-login {
+  display: flex;
+  height: 60px;
+  margin-top: 10px;
+  width: 100%;
+  align-items: center;
+}
+
+.role-p {
+  font-weight: 600;
+  margin-bottom: 5px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.role label {
+  margin-right: 5px;
+  font-size: 11px;
+
+}
+
+input[type="checkbox"] {
+  margin-right: 15px;
+}
+
+.login_login,
+.login_signup {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.login_login {
+  background-color: #0b7d35;
+  color: white;
+}
+
+.login_login:hover {
+  background-color: #0da347;
+}
+
+.login_signup {
+  background-color: #f0f0f0;
+}
+
+.login_signup a {
+  color: #000;
+  text-decoration: none;
+}
+
+.login_signup:hover {
+  background-color: #ddd;
+}
+
+/* Image */
+/* Image (Right Side) */
+
+
+.image {
+  height: 300px;
+  width: 300px;
+  margin-left: 200px;
+  margin-top: -200px;
+  margin-right: 100px;
+}
+
+@media (max-width: 900px) {
+  .main_container {
+    flex-direction: column;
+  }
+
+  .login_box {
+    width: 90%;
+  }
+}
+
+/* for CP */
+
+@media screen and (max-width: 760px) {
+  .main_container {
+    display: grid;
+    grid-template-columns: auto;
+    align-items: center;
+    justify-self: center;
+    width: 100%;
+    margin: 0 auto;
+    height: 90vh;
+
+  }
+
+
+}
+
+@media screen and (max-width: 300px) {}

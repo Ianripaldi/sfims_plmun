@@ -1,0 +1,120 @@
+/* =====================================================
+   MAIN LAYOUT (SIDEBAR + CONTENT)
+
+
+.main-layout {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+
+
+
+
+/* =====================================================
+   CONTENT AREA (RIGHT SIDE)
+===================================================== */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #395739;
+  height: auto;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  position: relative;
+  scroll-behavior: smooth;
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  /* enables scrolling */
+}
+
+.stock-container {
+  padding: 15px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Cards */
+.stock-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 20px;
+}
+
+.s-card {
+  background: #fff;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.s-card h5 {
+  font-weight: 600;
+  color: #555;
+}
+
+.s-card h2 {
+  margin-top: 8px;
+  color: #2e7d32;
+}
+
+.s-card.warning h2 {
+  color: #f9a825;
+}
+
+.s-card.info h2 {
+  color: #1565c0;
+}
+
+.s-card.success h2 {
+  color: #2e7d32;
+}
+
+/* Charts */
+.stock-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin: 20px;
+}
+
+.stock-chart-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  height: 300px;
+}
+
+/* Table */
+.stock-table-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  margin: 20px;
+}
+
+.stock-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.stock-table th,
+.stock-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.stock-table th {
+  background: #f5f7fa;
+  font-weight: 600;
+}

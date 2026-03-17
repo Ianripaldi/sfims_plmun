@@ -1,0 +1,68 @@
+/* side */
+.sidebar {
+  width: 260px;
+  background: #395739;
+  ;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  gap: 12px;
+  flex-shrink: 0;
+  height: 100%vh;
+  box-shadow: 10px 10px grey;
+  ;
+  border-right: 2px solid #80a97f;
+}
+
+
+.profile {
+  align-self: center;
+  height: 110px;
+  background: #d1e2d0;
+  border-radius: 10px;
+  width: 90%;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.prof-pic img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 3px;
+  margin-top: 3px;
+}
+
+.profile p {
+  color: #050000;
+  font-weight: 500;
+  margin: 1px 0;
+  font-size: 0.90rem;
+}
+
+
+
+/* Buttons */
+.menu-buttons {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-buttons a {
+  background: #d1e2d0;
+  color: #141f14;
+  text-align: center;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.menu-buttons a:hover {
+  background: #d1e2d0;
+}

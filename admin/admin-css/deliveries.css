@@ -1,0 +1,150 @@
+/* =====================================================
+   MAIN LAYOUT (SIDEBAR + CONTENT)
+
+
+.main-layout {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+
+
+
+
+/* =====================================================
+   CONTENT AREA (RIGHT SIDE)
+===================================================== */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #365E32;
+  height: auto;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  position: relative;
+  scroll-behavior: smooth;
+}
+
+
+/* =====================================================
+   MAIN CONTENT GRID
+===================================================== */
+
+
+/* Cards */
+
+
+body {
+  display: flex;
+  min-height: 100vh;
+}
+
+
+.delivery-container {
+  padding: 80px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Cards */
+.delivery-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+  margin: 20px 20px 20px 20px;
+
+}
+
+.d-card {
+  background: #fff;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.d-card h5 {
+  font-weight: 600;
+  color: #555;
+}
+
+.d-card h2 {
+  margin-top: 8px;
+  color: #2e7d32;
+}
+
+.d-card.pending h2 {
+  color: #f9a825;
+}
+
+.d-card.transit h2 {
+  color: #1565c0;
+}
+
+.d-card.delivered h2 {
+  color: #2e7d32;
+}
+
+/* Table Card */
+.delivery-table-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  margin: 20px;
+}
+
+.delivery-table-card h4 {
+  margin-bottom: 15px;
+}
+
+/* Table */
+.delivery-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.delivery-table th,
+.delivery-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.delivery-table th {
+  background: #f5f7fa;
+  font-weight: 600;
+}
+
+/* Status Badges */
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.transit {
+  background: #e3f2fd;
+  color: #0d47a1;
+}
+
+.status.delivered {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  /* enables scrolling */
+}
